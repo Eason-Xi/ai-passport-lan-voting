@@ -4,13 +4,13 @@
 
 One computer hosts a poll for ten registered AI Passport voters by default. The host can set a limit from 1 to 200. Each question has two to ten options (A–J) and supports built-in or reusable custom voting modes. Before starting a round, the host can choose all devices, specific selected devices, or excluded devices, and lock the roster once voting begins. A device locks its first confirmed choice for that question. The host sees live statistics and publishes the final result to voters. The session runs on the local network.
 
-This repository contains the 0.5.0 voter firmware and the 0.5.1 host console. The voter uses an ESP32-C3, 8 MB of flash and three buttons. Board support comes from [AI Passport](https://github.com/Eason-Xi/ai-passport) under its original MIT license. The [project brief](docs/LAN_Voting_PRD_v0.1_重建版.md) is available in Simplified Chinese.
+This repository contains the 0.6.0 voter firmware and host console. The voter uses an ESP32-C3, 8 MB of flash and three buttons. Board support comes from [AI Passport](https://github.com/Eason-Xi/ai-passport) under its original MIT license. The [project brief](docs/LAN_Voting_PRD_v0.1_重建版.md) is available in Simplified Chinese.
 
 ## Download and prepare
 
 You need a host computer, at least one **FoloToy AI Passport (ESP32-C3, 8 MB flash)** and a local network with 2.4 GHz Wi-Fi that lets clients reach each other. The host computer can use Ethernet on the same router. A phone is used for setting up each voter.
 
-Download the host console from the [latest GitHub Release](https://github.com/Eason-Xi/ai-passport-lan-voting/releases/latest) and the voter firmware from [Release v0.5.0](https://github.com/Eason-Xi/ai-passport-lan-voting/releases/tag/v0.5.0). The files are listed under **Assets**.
+Open [GitHub Releases](https://github.com/Eason-Xi/ai-passport-lan-voting/releases/latest) and choose the files you need from **Assets**.
 
 | Use | Download | How to use it |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ During host sleep or downtime, submissions cannot be recorded. Restarting with t
 
 ### Option 1: Standalone desktop client (no Python required on target machines)
 
-[host/desktop.py](host/desktop.py) and [desktop/gongxuan.spec](desktop/gongxuan.spec) package the same host service and upgraded console UI (with all four voting modes, batch & live-append questions, full-screen presentation mode via `F`, live font-coverage check, poll history reuse, device aliases, and CSV / PNG result export) into native desktop apps:
+[host/desktop.py](host/desktop.py) and [desktop/gongxuan.spec](desktop/gongxuan.spec) package the same host service and upgraded console UI (with built-in and custom voting modes, batch & live-append questions, round participant roster locking, full-screen presentation mode via `F`, live font-coverage check, poll history reuse, device aliases, and CSV / PNG result export) into native desktop apps:
 
 - **macOS**: Run `bash desktop/build_mac.sh` to build `dist/共选主持台.app` and `dist/共选主持台-macOS-<arch>.zip`. Data is stored in `~/Library/Application Support/GongxuanVoting/votes.sqlite3`.
 - **Windows**: Run [desktop/build_windows.bat](desktop/build_windows.bat) on Windows to build a single-file `dist\共选主持台.exe` powered by Edge WebView2. Data is stored in `%APPDATA%\GongxuanVoting\votes.sqlite3`.
@@ -180,4 +180,4 @@ python3 tools/render_vote_preview.py
 
 The ESP32-C3 uses the existing BSP and 8 MB partition layout. Flash **`build/FoloToy-AI-Passport-full.bin` at 0x0**. Its matching ELF, MAP, component images and SHA-256 manifest are in `build/firmware/<full-image-sha256>/`. Verify with `python3 tools/archive_firmware.py verify <directory>`.
 
-Versions 0.1 through 0.4 share the partition and NVS layout. To retain settings when upgrading this layout, the matching archived application image can be written at its application offset of 0x10000. Existing fixed endpoints continue to work, and reprovisioning enables discovery by host identity. A merged write at 0x0 may clear NVS. Obtain approval for this image before flashing. On hardware, verify boot, all three buttons, Chinese text, battery, provisioning, automatic question advance, countdown and reconnection on one voter. Conduct a three-voter session before testing ten physical units and longer operation. Serial diagnostics report free heap, largest free block and main task stack headroom.
+Versions 0.1 through 0.6 share the partition and NVS layout. To retain settings when upgrading this layout, the matching archived application image can be written at its application offset of 0x10000. Existing fixed endpoints continue to work, and reprovisioning enables discovery by host identity. A merged write at 0x0 may clear NVS. Obtain approval for this image before flashing. On hardware, verify boot, all three buttons, Chinese text, battery, provisioning, automatic question advance, countdown and reconnection on one voter. Conduct a three-voter session before testing ten physical units and longer operation. Serial diagnostics report free heap, largest free block and main task stack headroom.

@@ -4,13 +4,13 @@
 
 一台电脑主持投票，默认可登记 10 台 AI Passport，设备上限可设为 1～200 台。每道题支持 2～10 个选项（A～J），内置 4 种投票模式并支持创建可复用的自定义投票模式。发题前可配置全员参与、选中参与或排除指定设备，发起后本轮名单自动锁定。同一设备在同一题中首次确认后锁票。主持人可实时查看统计，公布后投票器自动收到最终结果。现场运行只需要局域网。
 
-仓库包含 0.5.0 版投票器固件和 0.5.1 版电脑主持台。设备使用 ESP32-C3、8 MB Flash 和原板的三个按键。板级驱动沿用 [AI Passport](https://github.com/Eason-Xi/ai-passport)，保留原 MIT 许可证。项目最初的需求见[投票器 PRD 重建版](docs/LAN_Voting_PRD_v0.1_重建版.md)。
+仓库包含 0.6.0 版投票器固件和电脑主持台。设备使用 ESP32-C3、8 MB Flash 和原板的三个按键。板级驱动沿用 [AI Passport](https://github.com/Eason-Xi/ai-passport)，保留原 MIT 许可证。项目最初的需求见[投票器 PRD 重建版](docs/LAN_Voting_PRD_v0.1_重建版.md)。
 
 ## 下载与准备
 
 准备一台主持电脑、至少一台 **FoloToy AI Passport（ESP32-C3、8 MB Flash）**，以及允许设备互访的 2.4 GHz Wi-Fi。电脑也可以用网线接入同一个路由器。手机只在首次配网时使用。
 
-电脑主持台请从 [GitHub 最新发布](https://github.com/Eason-Xi/ai-passport-lan-voting/releases/latest) 下载，投票器固件请从 [v0.5.0 发布页](https://github.com/Eason-Xi/ai-passport-lan-voting/releases/tag/v0.5.0) 下载。文件位于各发布页的 **Assets**。
+先打开 [GitHub Releases](https://github.com/Eason-Xi/ai-passport-lan-voting/releases/latest)，从 **Assets** 里按用途下载文件。
 
 | 用途 | 下载文件 | 如何使用 |
 | --- | --- | --- |
@@ -110,7 +110,7 @@
 
 ### 方式一：双击即用的原生桌面客户端（免装 Python）
 
-项目内置跨平台原生桌面客户端入口 [host/desktop.py](host/desktop.py) 与打包配置 [desktop/gongxuan.spec](desktop/gongxuan.spec)，复用同一套主持服务与前端界面，支持四种投票模式、批量与追加题目、现场大屏投屏模式（快捷键 `F`）、实时字库校验、历史投票回顾复用、设备备注名及 CSV / 高清 PNG 结果图导出。
+项目内置跨平台原生桌面客户端入口 [host/desktop.py](host/desktop.py) 与打包配置 [desktop/gongxuan.spec](desktop/gongxuan.spec)，复用同一套主持服务与前端界面，支持内置与自定义投票模式、批量与追加题目、参与设备选排锁定、现场大屏投屏模式（快捷键 `F`）、实时字库校验、历史投票回顾复用、设备备注名及 CSV / 高清 PNG 结果图导出。
 
 - **macOS 打包**：运行 `bash desktop/build_mac.sh`，生成可直接双击打开的 `dist/共选主持台.app`（及便携压缩包 `dist/共选主持台-macOS-<arch>.zip`）。数据默认保存在 `~/Library/Application Support/GongxuanVoting/votes.sqlite3`。
 - **Windows 打包**：在 Windows 电脑双击或运行 [desktop/build_windows.bat](desktop/build_windows.bat)，生成免安装单文件 `dist\共选主持台.exe`（基于系统 Edge WebView2，无黑框控制台）。数据默认保存在 `%APPDATA%\GongxuanVoting\votes.sqlite3`。
@@ -180,4 +180,4 @@ python -m esptool --chip esp32c3 -p PORT -b 460800 write_flash 0x0 FoloToy-AI-Pa
 python -m esptool --chip esp32c3 -p PORT -b 460800 write_flash 0x10000 FoloToy-AI-Passport.bin
 ```
 
-0.1 至 0.4 使用相同的分区和配置结构。保留旧配网信息升级时，可从匹配的归档中仅把应用镜像写入本项目的应用偏移 `0x10000`。原固定地址继续有效，重新配网后可启用按会场自动发现。从 0x0 写入合并镜像可能重置 NVS。须取得本次刷机确认后才写入。实机验收先用一台检查启动、实体三键、中文、电量、配网、自动换题、倒计时与掉线，再用三台跑完整流程，最后用十台检查同时投票及长时间运行。串口日志提供空闲堆、最大连续块和主任务栈余量。
+0.1 至 0.6 使用相同的分区和配置结构。保留旧配网信息升级时，可从匹配的归档中仅把应用镜像写入本项目的应用偏移 `0x10000`。原固定地址继续有效，重新配网后可启用按会场自动发现。从 0x0 写入合并镜像可能重置 NVS。须取得本次刷机确认后才写入。实机验收先用一台检查启动、实体三键、中文、电量、配网、自动换题、倒计时与掉线，再用三台跑完整流程，最后用十台检查同时投票及长时间运行。串口日志提供空闲堆、最大连续块和主任务栈余量。
